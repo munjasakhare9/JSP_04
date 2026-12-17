@@ -6,14 +6,14 @@
 
 	<display-name>Archetype Created Web Application</display-name>
 
-	<servlet>
+	<!-- <servlet>
 		<servlet-name>1</servlet-name>
 		<servlet-class>com.demo.controller.FirstServlet</servlet-class>
 	</servlet>
 	<servlet-mapping>
 		<servlet-name>1</servlet-name>
 		<url-pattern>/req1</url-pattern>
-	</servlet-mapping>
+	</servlet-mapping> -->
 
 	<welcome-file-list>
 		<welcome-file>index.jsp</welcome-file>

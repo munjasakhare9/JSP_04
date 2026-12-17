@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.List;
 
 import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -11,6 +12,7 @@ import javax.servlet.http.HttpServletResponse;
 import com.demo.dao.StudentDao;
 import com.demo.model.Student;
 
+@WebServlet("/req1")
 public class FirstServlet extends HttpServlet {
 
 	@Override
@@ -20,13 +22,14 @@ public class FirstServlet extends HttpServlet {
 
 		String b1 = req.getParameter("b1");
 		if (b1.equalsIgnoreCase("add")) {
-			String id = req.getParameter("id");
+			int id = Integer.parseInt(req.getParameter("id"));
 			String name = req.getParameter("name");
 			String city = req.getParameter("city");
 			double percentage = Double.parseDouble(req.getParameter("percentage"));
 
 			Student s = new Student();
-
+			
+			s.setId(id);
 			s.setName(name);
 			s.setCity(city);
 			s.setPercentage(percentage);
@@ -52,15 +55,32 @@ public class FirstServlet extends HttpServlet {
 		}
 
 		else if (b1.equalsIgnoreCase("display")) {
-			System.out.println(b1);
-			List<Student> lstStudent = new StudentDao().displayAll();
+			int id = Integer.parseInt(req.getParameter("id"));
+			Student s = new StudentDao().findStudentById(id);
 
-			if (lstStudent.size() != 0) {
-				req.setAttribute("lstStudent", lstStudent);
+			if (s == null) {
+				req.setAttribute("msg", "Student not found");
+				req.getRequestDispatcher("index.jsp").forward(req, resp);
+
 			} else {
-				req.setAttribute("lstStudent", 0);
+				req.setAttribute("student", s);
+				req.getRequestDispatcher("showprofile.jsp").forward(req, resp);
 			}
-			
+
+		} else if (b1.equalsIgnoreCase("update")) {
+			int id = Integer.parseInt(req.getParameter("id"));
+			String name = req.getParameter("name");
+			String city = req.getParameter("city");
+			double percentage = Double.parseDouble(req.getParameter("percentage"));
+
+			Student s = new Student();
+
+			s.setId(id);
+			s.setName(name);
+			s.setCity(city);
+			s.setPercentage(percentage);
+
+			req.setAttribute("msg", "Student updated successfully");
 			req.getRequestDispatcher("index.jsp").forward(req, resp);
 		}
 

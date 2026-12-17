@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 
 import com.demo.model.Student;
 import com.demo.util.HBUtils;
@@ -30,9 +31,25 @@ public class StudentDao {
 		return check;
 	}
 
-	public List<Student> displayAll() {
-		List<Student> lstStudent = session.createQuery("from Student", Student.class).list();
+	public List<Student> findAllStudent() {
+		List<Student> lstStudent = session.createCriteria(Student.class).addOrder(Order.desc("id")).list();
 		closeConnection(tx, session);
 		return lstStudent;
+	}
+
+	public Student findStudentById(int id) {
+		Student s = session.get(Student.class, id);
+		closeConnection(tx, session);
+		return s;
+	}
+
+	public int updateStudent(Student s) {
+		int check = session
+				.createQuery("UPDATE Student SET name = :name, city = :city, percentage = :percentage WHERE id = :id")
+				.setParameter("id", s.getId()).setParameter("name", s.getName()).setParameter("city", s.getCity())
+				.setParameter("percentage", s.getPercentage()).executeUpdate();
+		closeConnection(tx, session);
+		return check;
+
 	}
 }
